@@ -39,6 +39,9 @@ namespace ConsoleProject2
         static Object drawer;
         static Object wardrobe;
         static Object mirror;
+        static Object phone;
+        static Object knife;
+        static Object answer;
 
         static void Start()
         {
@@ -62,7 +65,21 @@ namespace ConsoleProject2
 
             mirror.x = 0;
             mirror.y = 9;
-            mirror.ObjectChar = '▩';
+            mirror.ObjectChar = '▩'; //거울 좌표
+
+            phone.x = 24;
+            phone.y = 9;
+            phone.ObjectChar = '§';
+
+            knife.x = 47;
+            knife.y = 11;
+            knife.ObjectChar = '†';
+
+            answer.x = 24;
+            answer.y = 0;
+            answer.ObjectChar = '※';
+
+            
 
         }
 
@@ -124,9 +141,9 @@ namespace ConsoleProject2
                     {
                         bool answer = true;
                         Console.Clear();
-                        Console.WriteLine("서랍이 있다\n조사 해보시겠습니까 ?");
-                        Console.WriteLine("1. 조사한다");
-                        Console.WriteLine("2. 조사하지 않는다");
+                        Console.WriteLine("서랍이 있다\n안을 확인해보시겠습니까 ?");
+                        Console.WriteLine("1. 확인한다");
+                        Console.WriteLine("2. 확인하지 않는다");
                         string str = Console.ReadLine();
                         while (answer)
                         {
@@ -139,7 +156,7 @@ namespace ConsoleProject2
                             else if(str == "2")
                             {
                                 Console.Clear();
-                                WriteText("당신은 조사하지 않고 떠났습니다.");
+                                WriteText("서랍의 위에 수면제라고 적힌 통이 있습니다.");
                                 answer = false;
                             }
                             else
@@ -192,8 +209,68 @@ namespace ConsoleProject2
                         Console.Clear();
                         WriteText("당신이 비춰집니다.\n당신은 빨간 머리카락에 모자를 쓰고\n경찰이 입는 듯한 복장을 입고 있습니다.");
                     }
+                    if (player.x - phone.x == 0 && player.y - phone.y == 0) // 서랍 상호작용
+                    {
+                        bool answer = true;
+                        Console.Clear();
+                        Console.WriteLine("핸드폰이 떨어져있다. 조사하시겠습니까 ?");
+                        Console.WriteLine("1. 조사한다");
+                        Console.WriteLine("2. 조사하지 않는다");
+                        string str = Console.ReadLine();
+                        while (answer)
+                        {
+                            if (str == "1")
+                            {
+                                Console.Clear();
+                                WriteText("당신을 핸드폰에서 앨범을 확인했습니다.\n앨범에는 익숙한 빨간 머리의 여성이 다친 모습이\n많이 찍혀있습니다.");
+                                answer = false;
+                            }
+                            else if (str == "2")
+                            {
+                                Console.Clear();
+                                WriteText("동공인식 때문인지\n핸드폰 화면이 켜지고\n서랍의 사진과 같은 화면이 비춰집니다.");
+                                answer = false;
+                            }
+                            else
+                            {
+                                Console.Clear();
+                                WriteText("제대로된 입력을 해주시길 바랍니다.");
+                                return;
+                            }
+                        }
+                    }
+                    if (player.x - knife.x == 0 && player.y - knife.y == 0) // 서랍 상호작용
+                    {
+                        bool answer = true;
+                        Console.Clear();
+                        Console.WriteLine("피가 묻어 있는 칼이 있습니다.\n 만져보시겠습니까?");
+                        Console.WriteLine("1. 만져본다.");
+                        Console.WriteLine("2. 만지지 않는다.");
+                        string str = Console.ReadLine();
+                        while (answer)
+                        {
+                            if (str == "1")
+                            {
+                                Console.Clear();
+                                WriteText("칼을 들어 만졌습니다.\n익숙한 그립감과 조금 끈적한 느낌이 듭니다.");
+                                answer = false;
+                            }
+                            else if (str == "2")
+                            {
+                                Console.Clear();
+                                WriteText("당신은 만지지 않았지만,\n칼의 모양이 익숙하다는 것을 알았습니다.");
+                                answer = false;
+                            }
+                            else
+                            {
+                                Console.Clear();
+                                WriteText("제대로된 입력을 해주시길 바랍니다.");
+                                return;
+                            }
+                        }
+                    }
 
-                
+
                 }
             }
         }
@@ -211,6 +288,10 @@ namespace ConsoleProject2
             Console.Write(wardrobe.ObjectChar);            // 옷장 출력
             Console.SetCursorPosition(mirror.x, mirror.y);
             Console.Write(mirror.ObjectChar);            // 거울 출력
+            Console.SetCursorPosition(phone.x, phone.y);
+            Console.Write(phone.ObjectChar);            // 핸드폰
+            Console.SetCursorPosition(knife.x, knife.y);
+            Console.Write(knife.ObjectChar);            // 핸드폰
             Console.Write("");
             UI();
         }
