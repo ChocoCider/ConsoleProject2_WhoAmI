@@ -209,7 +209,7 @@ namespace ConsoleProject2
                         Console.Clear();
                         WriteText("당신이 비춰집니다.\n당신은 빨간 머리카락에 모자를 쓰고\n경찰이 입는 듯한 복장을 입고 있습니다.");
                     }
-                    if (player.x - phone.x == 0 && player.y - phone.y == 0) // 서랍 상호작용
+                    if (player.x - phone.x == 0 && player.y - phone.y == 0) // 핸드폰 상호작용
                     {
                         bool answer = true;
                         Console.Clear();
@@ -239,7 +239,7 @@ namespace ConsoleProject2
                             }
                         }
                     }
-                    if (player.x - knife.x == 0 && player.y - knife.y == 0) // 서랍 상호작용
+                    if (player.x - knife.x == 0 && player.y - knife.y == 0) // 칼 상호작용
                     {
                         bool answer = true;
                         Console.Clear();
@@ -269,6 +269,61 @@ namespace ConsoleProject2
                             }
                         }
                     }
+                    if (player.x - answer.x == 0 && player.y - answer.y == 0) // 정답 입력 -> 엔딩 분기
+                    {
+                        bool answer = true;
+                        Console.Clear();
+                        Console.WriteLine("나는 어떤 사람입니까?");
+                        Console.Write("나는 : ");
+                        string str = Console.ReadLine();
+                        while (answer)
+                        {
+                            if (str == "살인자")
+                            {
+                                Console.Clear();
+                                WriteMainText("나는 살인자인가 ?");
+                                WriteMainText("저 남자는 내가 죽인 것일까?\n아니면 다른 누군가가 죽였음에도\n내가 살인자로 지목이 된 것일까?");
+                                WriteMainText("아무래도 상관 없다.\n나는 저 인간의 죽음을 바랐고,\n죽어야할 사람이 결국 죽었으니");
+                                PowerWrite("나는 살인자가 맞을지도 모르지.");
+                                answer = false;
+                            }
+                            else if (str == "경찰")
+                            {
+                                Console.Clear();
+                                WriteMainText("나는 경찰인가 ?");
+                                WriteMainText("나는 사건 해결을 위해 온 경찰인가?\n그렇다면 왜 죽은 사람을 보고 기쁨을 느끼는 걸까\n죽은 이를 보고 슬픔을 가져야하지 않나?");
+                                WriteMainText("하지만 저 사람은 내 여동생을 그렇게 해꼬지 했으니\n경찰 이전의 가족으로써 기쁨을 느끼는 걸지도\n하지만 그렇다고 내가 이런 생각을 가지는 것이\n정당화 되는 것은 아니겠지");
+                                WriteMainText("저 사람이 내 가족을 그렇게 해치고\n그럼에도 뻔뻔하게 살아있는 것이 마음에 안들었으니\n이렇게 소홀하게 취조를 한걸지도 모르겠다");
+                                PowerWrite("나는 경찰의 자격이 있는 것일지 고민해야겠어");
+                                answer = false;
+                            }
+                            else if(str == "공조자")
+                            {
+                                Console.Clear();
+                                WriteMainText("결국 해냈구나");
+                                WriteMainText("싸늘하게 식어가는 시체를 바라보며 나는 읊조렸다\n범인이 누군지 나는 알고 있다.");
+                                WriteMainText("하지만, 피해자가 가해자이고 가해자가 피해자라면?\n저 남자에게 그렇게 홀대받던 사람이 화를 못참고\n그를 살해한거라면 어떤가?");
+                                WriteMainText("자기보호를 위해 사람을 죽이고\n들킬까봐 걱정하는 사람이\n저 남자를 죽인 살인마라면?\n그리 걱정할 필요는 없는데 말이야");
+                                PowerWrite("범인은 없고 피해자 혼자 자살한거니까");
+                                return;
+                            }
+                            else if(str == " ")
+                            {
+                                Console.WriteLine("답을 다시 입력해 주십시요.");
+                                Thread.Sleep(1000);
+                                return;
+                            }
+                            else
+                            {
+                                Console.Clear();
+                                WriteMainText("나는 그러한 인간이 맞을까?");
+                                WriteMainText("나는 .. 누구지 ? 나는 뭐지?");
+                                WriteMainText("나에게 떠오른 것은 내가 아니다.");
+                                PowerWrite("그럼 도대체 나는 누구야?");
+                                return;
+                            }
+                        }
+                    }
 
 
                 }
@@ -292,6 +347,8 @@ namespace ConsoleProject2
             Console.Write(phone.ObjectChar);            // 핸드폰
             Console.SetCursorPosition(knife.x, knife.y);
             Console.Write(knife.ObjectChar);            // 핸드폰
+            Console.SetCursorPosition(answer.x, answer.y);
+            Console.Write(answer.ObjectChar);            // 핸드폰
             Console.Write("");
             UI();
         }
