@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Net;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Diagnostics;
-using System.Net;
+using System.Windows.Input;
 
 namespace ConsoleProject2
 {   
@@ -91,6 +93,7 @@ namespace ConsoleProject2
 
                 HandleInput();   // 키 입력 처리
                 Render();        // 화면 렌더링
+
             }
         }
         static void HandleInput()
@@ -285,6 +288,7 @@ namespace ConsoleProject2
                                 WriteMainText("저 남자는 내가 죽인 것일까?\n아니면 다른 누군가가 죽였음에도\n내가 살인자로 지목이 된 것일까?");
                                 WriteMainText("아무래도 상관 없다.\n나는 저 인간의 죽음을 바랐고,\n죽어야할 사람이 결국 죽었으니");
                                 PowerWrite("나는 살인자가 맞을지도 모르지.");
+                                Environment.Exit(0);
                                 answer = false;
                             }
                             else if (str == "경찰")
@@ -295,6 +299,7 @@ namespace ConsoleProject2
                                 WriteMainText("하지만 저 사람은 내 여동생을 그렇게 해꼬지 했으니\n경찰 이전의 가족으로써 기쁨을 느끼는 걸지도\n하지만 그렇다고 내가 이런 생각을 가지는 것이\n정당화 되는 것은 아니겠지");
                                 WriteMainText("저 사람이 내 가족을 그렇게 해치고\n그럼에도 뻔뻔하게 살아있는 것이 마음에 안들었으니\n이렇게 소홀하게 취조를 한걸지도 모르겠다");
                                 PowerWrite("나는 경찰의 자격이 있는 것일지 고민해야겠어");
+                                Environment.Exit(0);
                                 answer = false;
                             }
                             else if(str == "공조자")
@@ -305,6 +310,7 @@ namespace ConsoleProject2
                                 WriteMainText("하지만, 피해자가 가해자이고 가해자가 피해자라면?\n저 남자에게 그렇게 홀대받던 사람이 화를 못참고\n그를 살해한거라면 어떤가?");
                                 WriteMainText("자기보호를 위해 사람을 죽이고\n들킬까봐 걱정하는 사람이\n저 남자를 죽인 살인마라면?\n그리 걱정할 필요는 없는데 말이야");
                                 PowerWrite("범인은 없고 피해자 혼자 자살한거니까");
+                                Environment.Exit(0);
                                 return;
                             }
                             else if(str == " ")
@@ -320,6 +326,7 @@ namespace ConsoleProject2
                                 WriteMainText("나는 .. 누구지 ? 나는 뭐지?");
                                 WriteMainText("나에게 떠오른 것은 내가 아니다.");
                                 PowerWrite("그럼 도대체 나는 누구야?");
+                                Environment.Exit(0);
                                 return;
                             }
                         }
@@ -415,9 +422,9 @@ namespace ConsoleProject2
                 Thread.Sleep(50);
             }
             Console.ResetColor();
-            Console.WriteLine("");
-            Console.WriteLine("게임을 시작하려면 Enter를 눌러주세요");
+
             Console.ReadLine();
+
         }
         #endregion
         
