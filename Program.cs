@@ -13,14 +13,6 @@ using System.Windows.Input;
 
 namespace ConsoleProject2
 {   
-    //비쥬얼 노벨이 가장 재미있게 만들 수 있을거 같은데
-    //프로그램은 그렇다치고 (당연한거니까) 스토리가 머리 아플거 같은데 ;
-    //ㅇㅋ 일단 기본 골조짜고 생각해보자 (2번째 엎는거라 이제 정해야하긴 함)
-    //결국 돌아가자
-    //나는 그남자를 죽이지 않았다 모티브 -> 비쥬얼 노벨이 나을거 같다.
-    //비주얼 노벨로 하면 전부 텍스트 및 입력으로만 진행이 되서 안될거 같기도 하고 ;
-    //비쥬얼 노벨은 안돼, 플레이는 담도록 하자.
-
     struct Player
     {
         internal int x;
@@ -71,17 +63,15 @@ namespace ConsoleProject2
 
             phone.x = 24;
             phone.y = 9;
-            phone.ObjectChar = '§';
+            phone.ObjectChar = '§'; //핸드폰 좌표
 
             knife.x = 47;
             knife.y = 11;
-            knife.ObjectChar = '†';
+            knife.ObjectChar = '†'; //흉기 좌표
 
             answer.x = 24;
             answer.y = 0;
-            answer.ObjectChar = '※';
-
-            
+            answer.ObjectChar = '※';// 해답 넣을 곳 좌표
 
         }
 
@@ -302,6 +292,17 @@ namespace ConsoleProject2
                                 Environment.Exit(0);
                                 answer = false;
                             }
+                            else if (str == "경찰관") // 혹시 모르니 하나 더 추가해놓음
+                            {
+                                Console.Clear();
+                                WriteMainText("나는 경찰인가 ?");
+                                WriteMainText("나는 사건 해결을 위해 온 경찰인가?\n그렇다면 왜 죽은 사람을 보고 기쁨을 느끼는 걸까\n죽은 이를 보고 슬픔을 가져야하지 않나?");
+                                WriteMainText("하지만 저 사람은 내 여동생을 그렇게 해꼬지 했으니\n경찰 이전의 가족으로써 기쁨을 느끼는 걸지도\n하지만 그렇다고 내가 이런 생각을 가지는 것이\n정당화 되는 것은 아니겠지");
+                                WriteMainText("저 사람이 내 가족을 그렇게 해치고\n그럼에도 뻔뻔하게 살아있는 것이 마음에 안들었으니\n이렇게 소홀하게 취조를 한걸지도 모르겠다");
+                                PowerWrite("나는 경찰의 자격이 있는 것일지 고민해야겠어");
+                                Environment.Exit(0);
+                                answer = false;
+                            }
                             else if(str == "공조자")
                             {
                                 Console.Clear();
@@ -435,34 +436,34 @@ namespace ConsoleProject2
             Console.SetWindowSize(50, 25); // 콘솔 창 크기 50x25으로 설정
             Console.CursorVisible = false; // 커서 숨김
 
-            // #region 시작화면
-            // Console.SetCursorPosition(0, 10);
-            // Console.WriteLine("==========================================");
-            // Console.WriteLine("           나는 범인을 알고 있다          ");
-            // Console.WriteLine("==========================================");
-            // Console.WriteLine();
-            // Console.WriteLine("Enter를 눌러 계속 진행해주세요.");
-            // Console.WriteLine();
-            // 
-            // Console.ReadLine();
-            // 
-            // Console.Clear();
-            // Console.SetCursorPosition(5, 10);
-            // string ThankTo = "이 게임은 '나는 그 남자를 죽이지 않았다\'에서\n영감을 받아 제작하게 되었습니다.\n좋은 작품 만들어주셔서 감사합니다.";
-            // WriteText(ThankTo);
-            // 
-            // Console.Clear();
-            // #endregion
-            // //여기서 게임 시작하면 됨.
-            // #region 게임 배경
-            // WriteMainText("나는 누구인가?\n사람이라면 한 번쯤은 떠올려 볼 법한 내용이라 \n생각한다.");
-            // WriteMainText("하지만 나와 같은 상황에 놓이게 된다면,\n누구나 그런 생각을 할 것이다.");
-            // WriteMainText("눈 앞에는 어디서나 볼 수 있는 평범한 원룸\n그것에 불협화음을 일으키는듯 한 강렬한 피의 향기\n눈에 비치는 앞에는 피에 물들어 눈을 감은 사람\n그걸 비추는 생기를 잃은듯 깜빡이는 형광등");
-            // WriteMainText("앞에 쓰러진 사람은 누구인가?\n어째서 피를 흘리며 쓰러져 있을까?\n애초에 나는 왜 이런 곳에 있을까?\n혼란스럽다. 무언가 잘못되었는데\n어디서부터 잘못되었는지 모르겠다.");
-            // PowerWrite("나는 .. 누구인가?");
-            // #endregion
-            //
-            //Console.Clear();
+            #region 시작화면
+            Console.SetCursorPosition(0, 10);
+            Console.WriteLine("==========================================");
+            Console.WriteLine("           나는 범인을 알고 있다          ");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            Console.WriteLine("Enter를 눌러 계속 진행해주세요.");
+            Console.WriteLine();
+            
+            Console.ReadLine();
+            
+            Console.Clear();
+            Console.SetCursorPosition(5, 10);
+            string ThankTo = "이 게임은 '나는 그 남자를 죽이지 않았다\'에서\n영감을 받아 제작하게 되었습니다.\n좋은 작품 만들어주셔서 감사합니다.";
+            WriteText(ThankTo);
+            
+            Console.Clear();
+            #endregion
+            //여기서 게임 시작하면 됨.
+            #region 게임 배경
+            WriteMainText("나는 누구인가?\n사람이라면 한 번쯤은 떠올려 볼 법한 내용이라 \n생각한다.");
+            WriteMainText("하지만 나와 같은 상황에 놓이게 된다면,\n누구나 그런 생각을 할 것이다.");
+            WriteMainText("눈 앞에는 어디서나 볼 수 있는 평범한 원룸\n그것에 불협화음을 일으키는듯 한 강렬한 피의 향기\n눈에 비치는 앞에는 피에 물들어 눈을 감은 사람\n그걸 비추는 생기를 잃은듯 깜빡이는 형광등");
+            WriteMainText("앞에 쓰러진 사람은 누구인가?\n어째서 피를 흘리며 쓰러져 있을까?\n애초에 나는 왜 이런 곳에 있을까?\n혼란스럽다. 무언가 잘못되었는데\n어디서부터 잘못되었는지 모르겠다.");
+            PowerWrite("나는 .. 누구인가?");
+            #endregion
+            
+            Console.Clear();
 
             Start();
 
